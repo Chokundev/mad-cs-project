@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Workshop 3: ES6 สำหรับ Next.js</title>
+    <style>
+      body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+      h2 { margin: 24px 0 4px; font-size: 18px; }
+      ul { margin: 4px 0; }
+      .check { font-weight: bold; margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>ป้ายเมนู Brew Corner</h1>
+    <p id="intro"></p>
+    <p id="score"></p>
+
+    <h2>ข้อ 2 · เมนูทั้งหมดของร้าน (เพิ่ม Americano เข้าไป)</h2>
+    <ul id="all"></ul>
+    <p class="check" id="c2"></p>
+
+    <h2>ข้อ 3 · เมนูที่สั่งได้วันนี้ (มีของ และราคาไม่เกิน 80 บาท)</h2>
+    <ul id="avail"></ul>
+    <p class="check" id="c3"></p>
+
+    <h2>ข้อ 4 · ใบสรุปสำหรับพนักงาน</h2>
+    <ul id="lines"></ul>
+    <p class="check" id="c4"></p>
+
+    <h2>ข้อ 5 · ราคารวมของเมนูที่สั่งได้</h2>
+    <p id="total"></p>
+    <p class="check" id="c5"></p>
+
+    <h2>ข้อ 6 · โหลดเมนูจากเซิร์ฟเวอร์ (จำลองให้ช้า 1 วินาที)</h2>
+    <p id="s6"></p>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      // 1) const / let และ template literal
+      const shopName = "Brew Corner";
+      let visitors = 0;
+      visitors = visitors + 1;
+      $("intro").textContent = `ร้าน ${shopName} มีผู้เข้าชม ${visitors} คน`;
+
+      // ข้อมูลเมนู (อาร์เรย์ของ object)
+      const menu = [
+        { id: 1, name: "Espresso", price: 60, category: "coffee", inStock: true },
+        { id: 2, name: "Latte", price: 75, category: "coffee", inStock: true },
+        { id: 3, name: "Mocha", price: 80, category: "coffee", inStock: false },
+        { id: 4, name: "Matcha Latte", price: 85, category: "tea", inStock: true },
+      ];
+
+      // 2) spread: ก๊อปอาร์เรย์เดิมแล้วเพิ่มของใหม่ (ไม่แก้ menu เดิม)
+      const newItem = { id: 5, name: "Americano", price: 55, category: "coffee", inStock: true };
+      const allMenu = [...menu, newItem];
+
+      // 3) filter: เลือกเฉพาะเมนูที่มีของและราคาไม่เกิน 80 บาท
+      const available = allMenu.filter((item) => item.inStock && item.price <= 80);
+
+      // 4) map + destructuring: แปลงแต่ละรายการเป็นข้อความ "ชื่อ - ราคา บาท"
+      const lines = available.map(({ name, price }) => `${name} - ${price} บาท`);
+
+      // 5) reduce: รวมราคา
+      const total = available.reduce((sum, item) => sum + item.price, 0);
+
+      // 6) async / await: จำลองการโหลดข้อมูลช้า ๆ
+      const getMenu = () =>
+        new Promise((resolve) => {
+          setTimeout(() => resolve(menu), 1000);
+        });
+
+      async function loadMenu() {
+        $("s6").textContent = "กำลังโหลดเมนูจากเซิร์ฟเวอร์...";
+        const data = await getMenu();
+        $("s6").textContent = `โหลดเสร็จ ได้ ${data.length} รายการ`;
+      }
+      loadMenu();
+
+      // ===== ส่วนแสดงผลและตรวจคำตอบ (ไม่ต้องแก้) =====
+      const row = (item) =>
+        `<li>${item.name} - ${item.price} บาท ${item.inStock ? "(มีของ)" : "(หมด)"}</li>`;
+      $("all").innerHTML = allMenu.map(row).join("");
+      $("avail").innerHTML = available.map(row).join("");
+      $("lines").innerHTML = lines.map((line) => `<li>${line}</li>`).join("");
+      $("total").textContent = `${total} บาท`;
+
+      let passed = 0;
+      const check = (id, ok, passText, failText) => {
+        if (ok) passed++;
+        $(id).textContent = (ok ? "✅ ถูกแล้ว: " : "❌ ยังไม่ถูก: ") + (ok ? passText : failText);
+        console.log("ข้อ " + id.slice(1), ok ? "ผ่าน" : "ยังไม่ผ่าน");
+      };
+      check("c2", allMenu.length === 5 && menu.length === 4,
+        "allMenu มี 5 รายการ และ menu เดิมยังมี 4 รายการ",
+        `ตอนนี้ allMenu มี ${allMenu.length} รายการ และ menu มี ${menu.length} รายการ (ต้องเป็น 5 และ 4) → แก้ TODO A2`);
+      check("c3", available.map((item) => item.name).join() === "Espresso,Latte,Americano",
+        "เหลือเฉพาะเมนูที่มีของและราคาไม่เกิน 80 บาท",
+        `ตอนนี้แสดง ${available.length} รายการ ต้องเหลือ Espresso, Latte, Americano → แก้ TODO A3 (และตรวจ A2)`);
+      check("c4", lines.join() === "Espresso - 60 บาท,Latte - 75 บาท,Americano - 55 บาท",
+        "แต่ละบรรทัดเป็นรูปแบบ ชื่อ - ราคา บาท",
+        'ต้องเป็นรูปแบบ "ชื่อ - ราคา บาท" → แก้ TODO A4');
+      check("c5", total === 190,
+        "ราคารวม 190 บาท",
+        "ราคารวมต้องเป็น 190 บาท ซึ่งจะถูกเมื่อข้อ 2 และ 3 ถูก");
+      $("score").textContent =
+        `ผ่านแล้ว ${passed} จาก 4 ข้อ` + (passed === 4 ? " — ครบแล้ว ถ่าย Screenshot ได้" : "");
+    </script>
+  </body>
+</html>

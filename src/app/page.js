@@ -1,112 +1,122 @@
 import Button from "@/components/Button";
+import ProductCard from "@/components/ProductCard";
+import ThemeToggle from "@/components/ThemeToggle";
+import { products } from "@/lib/products";
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-brand-50 text-stone-800">
-      {/* Navbar */}
-      <nav className="sticky top-0 z-10 border-b border-brand-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <span className="text-xl font-bold text-brand-900">Chokun Corner</span>
-          <div className="hidden gap-6 text-sm font-medium sm:flex">
-            <a href="#menu" className="hover:text-brand-600">
+    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)]">
+      {/* Ambient Warm Caramel Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+      >
+        <div
+          className="absolute -top-40 left-1/2 h-[520px] w-[720px] -translate-x-1/2 rounded-full blur-[140px]"
+          style={{ background: "var(--glow-primary)" }}
+        />
+        <div
+          className="absolute top-[45%] -right-40 h-[420px] w-[420px] rounded-full blur-[130px]"
+          style={{ background: "var(--glow-secondary)" }}
+        />
+      </div>
+
+      {/* Floating Liquid Glass Navbar */}
+      <div className="sticky top-4 z-30 mx-auto max-w-5xl px-4">
+        <nav className="liquid-glass-pill flex items-center justify-between rounded-full px-5 py-2.5 sm:px-6">
+          <a
+            href="#"
+            className="font-display text-xl font-semibold text-[var(--fg)]"
+          >
+            Chokun Corner
+          </a>
+          <div className="flex items-center gap-4 text-sm font-medium text-[var(--fg-muted)] sm:gap-6">
+            <a href="#menu" className="transition-colors hover:text-[var(--price)]">
               เมนู
             </a>
-            <a href="#contact" className="hover:text-brand-600">
+            <a href="#contact" className="transition-colors hover:text-[var(--price)]">
               ติดต่อ
             </a>
+            <ThemeToggle />
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
-      {/* Hero */}
-      <header className="mx-auto max-w-5xl px-4 py-16 text-center sm:py-24">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-          กาแฟหอม ๆ เริ่มต้นวันดี ๆ
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-stone-600">
-          Chokun Corner ร้านกาแฟสมมติสำหรับฝึกทำเว็บ
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          {/* ปุ่ม "ดูเมนู" ใน Hero */}
-          <Button>ดูเมนู</Button>
-          <button className="rounded-full border border-brand-600 px-5 py-2 font-medium text-brand-600 transition-colors hover:bg-brand-100">
-            เกี่ยวกับร้าน
-          </button>
+      {/* Hero Section */}
+      <header className="relative mx-auto mt-6 max-w-5xl px-4">
+        <div className="liquid-glass relative overflow-hidden rounded-[2rem] px-6 py-16 text-center sm:px-12 sm:py-24">
+          <img
+            src="/images/espresso.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-20 blur-[2px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to bottom, var(--hero-overlay-top), var(--hero-overlay-bottom))",
+            }}
+          />
+
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <h1 className="font-display text-4xl leading-tight font-semibold tracking-tight text-[var(--fg)] sm:text-6xl">
+              กาแฟหอม ๆ
+              <span className="mt-1 block text-[var(--price)]">
+                เริ่มต้นวันดี ๆ
+              </span>
+            </h1>
+            <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+              Chokun Corner คาเฟ่โทนอุ่นละมุน คัดสรรเมล็ดกาแฟคั่วสดใหม่ในทุกแก้ว
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+              <a href="#menu">
+                <Button className="px-7 py-2.5 text-base">ดูเมนูแนะนำ</Button>
+              </a>
+              <a
+                href="#contact"
+                className="liquid-glass-pill rounded-full px-7 py-2.5 text-base font-medium text-[var(--fg)] transition-transform duration-150 active:scale-95"
+              >
+                เกี่ยวกับร้าน
+              </a>
+            </div>
+          </div>
         </div>
       </header>
 
-      {/* Menu */}
-      <main id="menu" className="mx-auto max-w-5xl px-4 pb-16">
-        <h2 className="mb-6 text-2xl font-bold">เมนูแนะนำ</h2>
-        {/* A2: ปรับคอลัมน์เป็น 1 / 2 (sm) / 3 (lg) */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {/* การ์ดใบที่ 1: Espresso */}
-          <div className="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
-            <h3 className="text-lg font-semibold">Espresso</h3>
-            <p className="mt-1 text-sm text-stone-600">เข้มข้น หอมกลิ่นคั่ว</p>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-bold text-brand-900">60 บาท</span>
-              <Button>สั่งเลย</Button>
-            </div>
-          </div>
+      {/* Menu Section */}
+      <main id="menu" className="relative z-10 mx-auto max-w-5xl px-4 pt-14 pb-20">
+        <div className="mb-8 flex items-end justify-between">
+          <h2 className="font-display text-3xl font-semibold text-[var(--fg)]">
+            เมนูแนะนำ
+          </h2>
+          <span className="text-sm text-[var(--fg-subtle)]">{products.length} รายการ</span>
+        </div>
 
-          {/* A3: การ์ดใบที่ 2: Americano */}
-          <div className="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
-            <h3 className="text-lg font-semibold">Americano</h3>
-            <p className="mt-1 text-sm text-stone-600">ดื่มง่าย ชื่นใจ</p>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-bold text-brand-900">55 บาท</span>
-              <Button>สั่งเลย</Button>
-            </div>
-          </div>
-
-          {/* A3: การ์ดใบที่ 3: Latte */}
-          <div className="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
-            <h3 className="text-lg font-semibold">Latte</h3>
-            <p className="mt-1 text-sm text-stone-600">นมนุ่ม กาแฟละมุน</p>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-bold text-brand-900">75 บาท</span>
-              <Button>สั่งเลย</Button>
-            </div>
-          </div>
-
-          {/* A3: การ์ดใบที่ 4: Cappuccino */}
-          <div className="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
-            <h3 className="text-lg font-semibold">Cappuccino</h3>
-            <p className="mt-1 text-sm text-stone-600">ฟองนมหนานุ่ม</p>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-bold text-brand-900">75 บาท</span>
-              <Button>สั่งเลย</Button>
-            </div>
-          </div>
-
-          {/* A3: การ์ดใบที่ 5: Mocha */}
-          <div className="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
-            <h3 className="text-lg font-semibold">Mocha</h3>
-            <p className="mt-1 text-sm text-stone-600">กาแฟผสมช็อกโกแลต</p>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-bold text-brand-900">80 บาท</span>
-              <Button>สั่งเลย</Button>
-            </div>
-          </div>
-
-          {/* A3: การ์ดใบที่ 6: Matcha Latte */}
-          <div className="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
-            <h3 className="text-lg font-semibold">Matcha Latte</h3>
-            <p className="mt-1 text-sm text-stone-600">ชาเขียวนมหอมละมุน</p>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-bold text-brand-900">85 บาท</span>
-              <Button>สั่งเลย</Button>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))]">
+          {products.map((item) => (
+            <ProductCard
+              key={item.id}
+              name={item.name}
+              description={item.description}
+              price={item.price}
+              inStock={item.inStock}
+              image={item.image}
+            />
+          ))}
         </div>
       </main>
 
-      {/* A4: Footer */}
+      {/* Borderless Footer */}
       <footer
         id="contact"
-        className="bg-brand-900 py-6 text-center text-sm text-brand-100"
+        className="relative z-10 mx-auto max-w-5xl px-4 pb-10 text-center"
       >
-        © 2026 Chokun Corner — ธีรชานนท์ พวงเงิน
+        <div className="liquid-glass-pill rounded-full px-6 py-4 text-sm text-[var(--fg-subtle)]">
+          © 2026 <span className="font-display text-[var(--price)]">Chokun Corner</span> —
+          ธีรชานนท์ พวงเงิน
+        </div>
       </footer>
     </div>
   );
