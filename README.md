@@ -1,25 +1,26 @@
-# ☕ Brew Corner
+# ☕ Chokun Corner (Brew Corner)
 
-เว็บไซต์ร้านกาแฟสมมติสำหรับฝึกพัฒนาเว็บแอปพลิเคชันด้วย Next.js และ Tailwind CSS โดยเน้นการออกแบบแบบ Component-based, Responsive Mobile-First และการใช้ Design Tokens
+เว็บไซต์ร้านกาแฟสมมติสำหรับฝึกพัฒนาเว็บแอปพลิเคชันสมัยใหม่ (วิชา ST2027305) ด้วย Next.js App Router และ Tailwind CSS โดยเน้นโครงสร้างแบบ Multi-page Routing, Server/Client Components, Design Tokens และ Responsive Design
 
-🔗 **Live Demo:** [https://brew-corner-weld.vercel.app/](https://brew-corner-weld.vercel.app/)
+🔗 **Live Demo:** [https://mad-cs-project.vercel.app/](https://mad-cs-project.vercel.app/)
 
 ---
 
 ## ✨ ฟีเจอร์หลัก (Features)
 
-- **Responsive Design (Mobile-First):** ปรับการแสดงผลอัตโนมัติตามขนาดหน้าจอ (1 คอลัมน์บนมือถือ, 2 คอลัมน์บนแท็บเล็ต และ 3 คอลัมน์บนหน้าจอคอมพิวเตอร์)
-- **Design System & Theme Tokens:** กำหนดชุดสีประจำร้าน (`brand-50` ถึง `brand-900`) ผ่าน `@theme` ของ Tailwind CSS เพื่อให้คุมโทนสีและแก้ไขได้จากจุดเดียว
-- **Reusable Components:** แยกส่วนประกอบที่ใช้งานซ้ำ เช่น ปุ่มกด (`Button.js`) เพื่อลดความซ้ำซ้อนของโค้ด
-- **ส่วนประกอบครบถ้วน:** ประกอบด้วยแถบเมนูนำทาง (Navbar), ส่วนแนะนำร้าน (Hero), รายการเมนูเครื่องดื่ม 6 รายการ (Menu Section) และส่วนท้ายเว็บไซต์ (Footer)
+- **Next.js App Router & Dynamic Routing:** แยกเส้นทางครบทุกหน้า (`/`, `/about`, `/menu`, `/menu/[id]`) พร้อม `generateStaticParams()` และหน้า `not-found.js` สำหรับเมนูที่ไม่พบ (404)
+- **Shared Layout & Navigation:** ใช้ `layout.js` และ `<Link>` ใน `Navbar.js` ร่วมกันทุกหน้า พร้อมอนิเมชั่นเปลี่ยนหน้า (`PageTransition.js`) และ Scroll Reveal (`RevealSection.js`)
+- **Light / Dark Theme System:** กำหนดสีผ่าน CSS Tokens ใน `globals.css` พร้อมปุ่มสลับโหมดสว่าง/มืด (`ThemeToggle.js`) ที่จดจำค่าใน `localStorage`
+- **Interactive Client Components:** แยก Client Component เฉพาะส่วนที่มี state/event เช่น ปุ่มถูกใจ (`LikeButton.js`) และตัวเลือกจำนวน (`QuantityPicker.js`) โดยคงหน้าหลักและ `ProductCard.js` เป็น Server Component
+- **Responsive Design (Mobile-First):** ปรับการแสดงผลให้เหมาะกับทุกขนาดหน้าจอ ทั้งมือถือ แท็บเล็ต และเดสก์ท็อป พร้อมฟอนต์ `Playfair Display` และ `IBM Plex Sans Thai`
 
 ---
 
 ## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
 
-- **Framework:** [Next.js](https://nextjs.org/) (App Router)
-- **Library:** [React](https://react.dev/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router + Turbopack)
+- **Library:** [React 19](https://react.dev/)
+- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Code Quality:** ESLint
 - **Deployment:** [Vercel](https://vercel.com/)
 
@@ -28,13 +29,48 @@
 ## 📁 โครงสร้างโปรเจกต์ (Project Structure)
 
 ```text
-brew-corner/
+mad-cs-project/
+├── public/
+│   └── images/                  # รูปภาพสินค้าและภาพ Hero
 ├── src/
 │   ├── app/
-│   │   ├── globals.css      # ตั้งค่า CSS หลักและตัวแปรสี @theme
-│   │   ├── layout.js        # โครงสร้างหลักและ Metadata ของเว็บไซต์
-│   │   └── page.js          # หน้าแรกของเว็บไซต์ (Navbar, Hero, Menu, Footer)
-│   └── components/
-│       └── Button.js        # คอมโพเนนต์ปุ่มกดมาตรฐาน
+│   │   ├── about/
+│   │   │   └── page.js          # หน้าเกี่ยวกับร้าน (/about)
+│   │   ├── menu/
+│   │   │   ├── [id]/
+│   │   │   │   └── page.js      # หน้ารายละเอียดเมนู (/menu/[id])
+│   │   │   ├── not-found.js     # หน้าไม่พบเมนู (404)
+│   │   │   └── page.js          # หน้ารายการเมนูทั้งหมด (/menu)
+│   │   ├── globals.css          # CSS Tokens (Light/Dark) และ Animation
+│   │   ├── layout.js            # โครงสร้างหลัก (Navbar, PageTransition, Footer)
+│   │   └── page.js              # หน้าแรก (/)
+│   ├── components/
+│   │   ├── Button.js            # ปุ่มกดหลัก
+│   │   ├── LikeButton.js        # ปุ่มถูกใจ (Client Component)
+│   │   ├── Navbar.js            # แถบนำทางที่ใช้ next/link
+│   │   ├── PageTransition.js    # อนิเมชั่นตอนสลับหน้า
+│   │   ├── ProductCard.js       # การ์ดสินค้าแบบเล่นเลเยอร์
+│   │   ├── QuantityPicker.js    # ตัวเลือกจำนวนสินค้า (Client Component)
+│   │   ├── RevealSection.js     # อนิเมชั่นเฟดขึ้นเมื่อเลื่อนจอ
+│   │   └── ThemeToggle.js       # ปุ่มสลับโหมดสว่าง/มืด (Client Component)
+│   └── lib/
+│       └── products.js          # ข้อมูลเมนูเครื่องดื่ม 6 รายการ
 ├── package.json
 └── README.md
+```
+
+---
+
+## 🚀 การรันโปรเจกต์บนเครื่อง (Getting Started)
+
+```bash
+npm install
+npm run dev
+```
+
+เปิดเบราว์เซอร์ไปที่ `http://localhost:3000` และสามารถตรวจสอบโค้ดก่อนส่งด้วย:
+
+```bash
+npm run lint
+npm run build
+```
