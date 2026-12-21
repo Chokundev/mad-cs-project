@@ -44,7 +44,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={theme === "light" ? "สลับเป็นโหมดมืด" : "สลับเป็นโหมดสว่าง"}
-      className="liquid-glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--fg)] transition-transform duration-150 active:scale-90"
+      className="nav-pill-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[var(--fg)] transition-transform duration-150 active:scale-90"
     >
       {theme === "light" ? (
         <svg
