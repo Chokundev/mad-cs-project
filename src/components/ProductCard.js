@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/Button";
@@ -6,7 +7,7 @@ import QuantityPicker from "@/components/QuantityPicker";
 
 export default function ProductCard({ id, name, description, price, inStock, image }) {
   return (
-    <div className="pt-12">
+    <div className="pt-14 sm:pt-16">
       <article className="surface-card group relative flex h-full min-w-0 cursor-pointer flex-col rounded-[1.75rem] px-5 pb-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 sm:rounded-[2rem] sm:px-6 sm:pb-6">
         <div className="absolute top-4 right-4 z-20">
           <LikeButton />
@@ -17,18 +18,22 @@ export default function ProductCard({ id, name, description, price, inStock, ima
           </span>
         )}
 
-        {/* Pop-out Layered Product Image */}
-        <div className="relative mx-auto -mt-12 mb-4 h-36 w-36 overflow-hidden rounded-full bg-[var(--surface-muted)] ring-[5px] ring-[var(--surface)] shadow-[0_22px_36px_-14px_var(--card-shadow-hover)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-[1.03] sm:mb-5 sm:h-44 sm:w-44 sm:ring-[6px]">
-          {image && (
-            <Image
-              src={image}
-              alt={name}
-              fill
-              sizes="176px"
-              className={`object-cover ${inStock ? "" : "opacity-55 grayscale-[50%]"}`}
-            />
-          )}
-        </div>
+        {/* True Transparent Pop-out Cup with Shared-Element Morph */}
+        <ViewTransition name={`cup-${id}`} share="morph" default="none">
+          <div className="relative mx-auto -mt-16 mb-3 h-44 w-44 transition-transform duration-500 group-hover:-translate-y-2.5 group-hover:scale-[1.04] sm:-mt-20 sm:mb-4 sm:h-52 sm:w-52">
+            {image && (
+              <Image
+                src={image}
+                alt={name}
+                fill
+                sizes="(max-width: 640px) 176px, 208px"
+                className={`cup-drop-shadow object-contain ${
+                  inStock ? "" : "opacity-55 grayscale-[50%]"
+                }`}
+              />
+            )}
+          </div>
+        </ViewTransition>
 
         <div className="flex flex-1 flex-col justify-between">
           <div>
@@ -36,7 +41,8 @@ export default function ProductCard({ id, name, description, price, inStock, ima
               <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
                 <Link
                   href={`/menu/${id}`}
-                  className="hover:underline after:absolute after:inset-0 after:z-10"
+                  transitionTypes={["nav-forward"]}
+                  className="transition-colors duration-200 group-hover:text-[var(--warm-accent)] after:absolute after:inset-0 after:z-10"
                 >
                   {name}
                 </Link>

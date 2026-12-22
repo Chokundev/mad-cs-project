@@ -6,7 +6,7 @@ export const products = [
     price: 60,
     category: "coffee",
     inStock: true,
-    image: "/images/espresso.jpg",
+    image: "/images/espresso-cup.png",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const products = [
     price: 55,
     category: "coffee",
     inStock: true,
-    image: "/images/americano.jpg",
+    image: "/images/americano-cup.png",
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ export const products = [
     price: 75,
     category: "coffee",
     inStock: true,
-    image: "/images/latte.jpg",
+    image: "/images/latte-cup.png",
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const products = [
     price: 75,
     category: "coffee",
     inStock: true,
-    image: "/images/cappuccino.jpg",
+    image: "/images/cappuccino-cup.png",
   },
   {
     id: 5,
@@ -42,7 +42,7 @@ export const products = [
     price: 80,
     category: "coffee",
     inStock: false,
-    image: "/images/mocha.jpg",
+    image: "/images/mocha-cup.png",
   },
   {
     id: 6,
@@ -51,6 +51,6 @@ export const products = [
     price: 85,
     category: "tea",
     inStock: true,
-    image: "/images/matcha-latte.jpg",
+    image: "/images/matcha-latte-cup.png",
   },
 ];

@@ -1,7 +1,6 @@
 import { Playfair_Display, IBM_Plex_Sans_Thai } from "next/font/google";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import PageTransition from "@/components/PageTransition";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -31,14 +30,13 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">
         <Navbar />
-        <div className="flex-1">
-          <PageTransition>{children}</PageTransition>
-        </div>
+        <div className="flex-1">{children}</div>
         <footer className="mt-12 border-t border-[var(--divider)] bg-[var(--surface)] sm:mt-16">
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-8 text-center sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-10 sm:text-left">
             <div>
               <Link
                 href="/"
+                transitionTypes={["nav-fade"]}
                 className="font-display text-xl font-semibold text-[var(--fg)]"
               >
                 Chokun Corner
@@ -48,13 +46,13 @@ export default function RootLayout({ children }) {
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-5 text-sm text-[var(--fg-muted)] sm:justify-end sm:gap-6">
-              <Link href="/" className="transition-colors hover:text-[var(--fg)]">
+              <Link href="/" transitionTypes={["nav-fade"]} className="transition-colors hover:text-[var(--fg)]">
                 หน้าแรก
               </Link>
-              <Link href="/menu" className="transition-colors hover:text-[var(--fg)]">
+              <Link href="/menu" transitionTypes={["nav-fade"]} className="transition-colors hover:text-[var(--fg)]">
                 เมนูทั้งหมด
               </Link>
-              <Link href="/about" className="transition-colors hover:text-[var(--fg)]">
+              <Link href="/about" transitionTypes={["nav-fade"]} className="transition-colors hover:text-[var(--fg)]">
                 เกี่ยวกับร้าน
               </Link>
             </div>

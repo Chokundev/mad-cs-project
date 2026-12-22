@@ -1,8 +1,16 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/Button";
 import RevealSection from "@/components/RevealSection";
 import { products } from "@/lib/products";
+
+const pageTransition = {
+  "nav-forward": "nav-forward",
+  "nav-back": "nav-back",
+  "nav-fade": "nav-fade",
+  default: "none",
+};
 
 const highlights = [
   {
@@ -80,7 +88,8 @@ export default function Home() {
   const bestSellers = [products[0], products[2], products[5]];
 
   return (
-    <main className="relative overflow-x-clip">
+    <ViewTransition enter={pageTransition} exit={pageTransition} default="none">
+      <main className="relative overflow-x-clip">
       {/* 1. Split Hero Section */}
       <section className="relative bg-[var(--bg-hero)]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 text-center sm:px-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:py-20 md:text-left lg:gap-16">
@@ -95,11 +104,12 @@ export default function Home() {
               คัดสรรเมล็ดกาแฟคั่วสดใหม่และชาเขียวคุณภาพ ชงพิถีพิถันทุกแก้วในสไตล์โมเดิร์นมินิมอล
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:mt-8 sm:gap-5 md:justify-start">
-              <Link href="/menu">
+              <Link href="/menu" transitionTypes={["nav-forward"]}>
                 <Button className="px-7 py-2.5 text-sm sm:py-3 sm:text-base">ดูเมนูทั้งหมด</Button>
               </Link>
               <Link
                 href="/about"
+                transitionTypes={["nav-fade"]}
                 className="border-b border-[var(--fg)] pb-0.5 text-sm font-medium text-[var(--fg)] transition-opacity hover:opacity-70 sm:text-base"
               >
                 เกี่ยวกับร้าน
@@ -147,7 +157,7 @@ export default function Home() {
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--fg-muted)]">
                   {item.description}
                 </p>
-                <Link href={item.href} className="mt-6">
+                <Link href={item.href} transitionTypes={["nav-forward"]} className="mt-6">
                   <Button className="px-6 py-2 text-xs sm:text-sm">{item.cta}</Button>
                 </Link>
               </div>
@@ -179,7 +189,7 @@ export default function Home() {
                 เลือกดูรายละเอียดและสั่งแก้วโปรดได้ทันทีจากหน้าเมนูของเรา
               </p>
               <div className="mt-6 sm:mt-7">
-                <Link href="/menu">
+                <Link href="/menu" transitionTypes={["nav-forward"]}>
                   <Button className="px-7 py-2.5 sm:py-3">สั่งเลยตอนนี้</Button>
                 </Link>
               </div>
@@ -202,24 +212,27 @@ export default function Home() {
 
           <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:mt-10 sm:grid-cols-[repeat(3,minmax(0,1fr))] sm:gap-y-8">
             {bestSellers.map((item) => (
-              <div key={item.id} className="pt-12">
-                <article className="surface-card group relative flex h-full min-w-0 cursor-pointer flex-col rounded-[2rem] px-6 pb-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1">
-                  <div className="relative mx-auto -mt-12 mb-5 h-44 w-44 overflow-hidden rounded-full bg-[var(--surface-muted)] ring-[6px] ring-[var(--surface)] shadow-[0_22px_36px_-14px_var(--card-shadow-hover)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-[1.03]">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="176px"
-                      className="object-cover"
-                    />
-                  </div>
+              <div key={item.id} className="pt-14 sm:pt-16">
+                <article className="surface-card group relative flex h-full min-w-0 cursor-pointer flex-col rounded-[1.75rem] px-5 pb-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 sm:rounded-[2rem] sm:px-6 sm:pb-6">
+                  <ViewTransition name={`cup-${item.id}`} share="morph" default="none">
+                    <div className="relative mx-auto -mt-16 mb-3 h-44 w-44 transition-transform duration-500 group-hover:-translate-y-2.5 group-hover:scale-[1.04] sm:-mt-20 sm:mb-4 sm:h-52 sm:w-52">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        sizes="(max-width: 640px) 176px, 208px"
+                        className="cup-drop-shadow object-contain"
+                      />
+                    </div>
+                  </ViewTransition>
                   <div className="flex flex-1 flex-col justify-between">
                     <div>
                       <div className="flex items-baseline justify-between gap-3">
                         <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
                           <Link
                             href={`/menu/${item.id}`}
-                            className="hover:underline after:absolute after:inset-0 after:z-10"
+                            transitionTypes={["nav-forward"]}
+                            className="transition-colors duration-200 group-hover:text-[var(--warm-accent)] after:absolute after:inset-0 after:z-10"
                           >
                             {item.name}
                           </Link>
@@ -246,5 +259,6 @@ export default function Home() {
         </RevealSection>
       </section>
     </main>
+    </ViewTransition>
   );
 }
